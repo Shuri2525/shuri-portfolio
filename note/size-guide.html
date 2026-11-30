@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サイズ早見表 | HIDAKA SHURI</title>
+<meta name="description" content="印刷物とWebのサイズをまとめた早見表。A判・B判、名刺、はがき、チラシ、冊子、封筒、ポスターから、Webの画面幅、OGP、SNS、広告バナーまで。mmとpxの換算計算機つき。">
+<link rel="canonical" href="https://shuri2525.github.io/shuri-portfolio/note/size-guide.html">
+<meta property="og:title" content="SIZE GUIDE | HIDAKA SHURI">
+<meta property="og:description" content="印刷物とWebのサイズ早見表（換算計算機つき）">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shuri2525.github.io/shuri-portfolio/note/size-guide.html">
+<meta property="og:image" content="https://shuri2525.github.io/shuri-portfolio/assets/works/note/09/hero.jpg?v=20261116-2">
+<meta property="og:site_name" content="HIDAKA SHURI PORTFOLIO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/common/logo_3f3b3a.svg">
+<link rel="apple-touch-icon" href="../assets/common/logo_3f3b3a.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho+B1:wght@700&display=swap">
+<style>
+/* Layout: HIDAKA SHURI ポートフォリオの下層ページと同じ骨格。左30%に濃色の固定カラム（ロゴ）、右70%に固定ヘッダーと本文。モノトーン＋くすみCMYKを図版だけに */
+:root{
+  --color-dark:#3f3b3a; --color-light:#f5f5f5; --color-white:#ffffff; --color-gray:#6b6766;
+  --c:#1C9AD6; --m:#D6246E; --y:#F2BE00; --y-text:#8F7000; --k:#3f3b3a;
+  --c-l:#E3F4FB; --m-l:#FDE6EF; --y-l:#FFF5CC; --k-l:#ECEAE9;
+  --line:#e2e0df; --accent:#a35d68; --paper:#fafafa;
+  --left-width:30%; --right-width:70%; --header-height:80px;
+  --ls-brand:.3em; --ls-ui:.1em; --ls-body:.05em;
+  --font-en:"Avenir Next","Avenir","Helvetica Neue",sans-serif;
+  --font-jp:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --muted:#6b6766;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable;scroll-behavior:smooth;scroll-padding-top:calc(var(--header-height) + 24px)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--color-light);color:var(--color-dark);font-family:var(--font-jp);font-weight:400;letter-spacing:var(--ls-body);line-height:1.9}
+a{color:inherit;text-decoration:none}
+*:focus-visible{outline:2px solid var(--color-dark);outline-offset:3px}
+
+/* 左カラム */
+.side{position:fixed;inset:0 auto 0 0;width:var(--left-width);height:100vh;background:var(--color-dark);display:flex;align-items:center;justify-content:center;z-index:2}
+.side-inner{text-align:center;color:var(--color-light)}
+.side-logo{width:67px;height:99px;display:block;margin:0 auto}
+.side-title{font-family:var(--font-en);margin:24px 0 0;font-size:20px;font-weight:400;letter-spacing:var(--ls-brand)}
+
+/* ヘッダー */
+.site-header{position:fixed;top:0;left:var(--left-width);width:var(--right-width);height:var(--header-height);background:rgba(245,245,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--color-dark);display:flex;align-items:center;z-index:10}
+.site-header nav{width:100%}
+.nav-list{list-style:none;display:flex;justify-content:flex-end;gap:60px;margin:0;padding:0 60px 0 0;width:100%}
+.nav-list a{font-family:var(--font-en);font-size:16px;font-weight:400;letter-spacing:var(--ls-ui);opacity:.72;position:relative;padding-bottom:4px}
+.nav-list a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav-list a:hover{opacity:.92}.nav-list a:hover::after{transform:scaleX(.82)}
+
+/* 本文 */
+.main{margin-left:var(--left-width);width:var(--right-width);min-height:100vh;padding:160px 0 120px;position:relative;overflow-x:clip}
+.inner{max-width:1060px;margin:0 auto;padding:0 48px}
+.page-deco{position:absolute;right:30px;top:380px;width:210px;opacity:.03;pointer-events:none}
+
+.page-label{font-family:var(--font-en);font-size:13px;letter-spacing:.2em;color:var(--color-gray);text-align:center;margin:0 0 10px}
+.page-title{font-family:var(--font-en);font-size:48px;font-weight:500;letter-spacing:.08em;text-align:center;margin:0 0 8px;line-height:1.2}
+.page-sub{font-size:20px;font-weight:400;letter-spacing:.12em;text-align:center;margin:0 0 10px}
+.page-date{font-family:var(--font-en);font-size:13px;letter-spacing:.14em;color:var(--color-gray);text-align:center;margin:0 0 40px}
+.lede{max-width:40em;margin:0 auto 56px;font-size:15px;text-align:center}
+
+.cats{display:flex;justify-content:center;flex-wrap:wrap;gap:16px 24px;margin-bottom:24px}
+.cat-btn{font-family:var(--font-jp);min-width:120px;height:40px;padding:0 20px;border:1px solid var(--color-dark);background:var(--color-light);color:var(--color-dark);font-size:15px;font-weight:400;letter-spacing:var(--ls-ui);border-radius:20px;cursor:pointer;transition:all .3s ease}
+.cat-btn:hover,.cat-btn[aria-pressed="true"]{background:var(--color-dark);color:var(--color-light)}
+.cat-note{text-align:center;font-size:12px;color:var(--color-gray);letter-spacing:.08em;margin:0 0 64px}
+
+/* セクション見出し（ポートフォリオのOUTLINE/DETAIL見出しと同形） */
+.sec-title{font-family:var(--font-en);font-size:28px;font-weight:500;letter-spacing:.12em;text-align:center;margin:0}
+.sec-sub{font-size:14px;font-weight:400;letter-spacing:.12em;color:var(--color-gray);text-align:center;margin:4px 0 32px}
+
+.band{position:relative;background:var(--color-white);padding:56px 0 60px;margin:0 0 96px}
+
+/* 目次 */
+.index{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;counter-reset:none}
+.index a{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:baseline;padding:14px 4px;border-bottom:1px solid var(--line);font-size:14.5px;font-weight:400;transition:opacity .2s}
+.index a:hover{opacity:.6}
+.ix-n{font-family:var(--font-en);font-size:15px;letter-spacing:.1em;color:var(--color-gray)}
+
+/* 数字 */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.num{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 22px 18px;display:flex;flex-direction:column;gap:2px;background:var(--color-white)}
+.num .v{font-family:var(--font-en);font-size:26px;font-weight:500;letter-spacing:.04em;line-height:1.3;font-variant-numeric:tabular-nums}
+.num .l{font-size:14px;font-weight:400;margin-top:4px}
+.num .s{font-size:12px;color:var(--color-gray);line-height:1.6}
+.num a{font-family:var(--font-en);font-size:11px;letter-spacing:.12em;color:var(--color-gray);margin-top:6px;text-decoration:underline;text-underline-offset:3px}
+
+/* 各回 */
+section.vol{margin:0 0 104px}
+.vol-h{display:grid;grid-template-columns:auto 1fr;gap:2px 24px;align-items:end;padding-bottom:18px;border-bottom:1px solid var(--color-dark)}
+.badge{grid-row:span 2;font-family:var(--font-en);font-size:56px;font-weight:400;line-height:.9;letter-spacing:.02em}
+.vol-h .tag{font-size:12px;font-weight:400;letter-spacing:.12em;color:var(--color-gray)}
+.vol-h h2{font-size:22px;font-weight:500;letter-spacing:.08em;line-height:1.5;margin:0}
+.short{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:baseline;margin:22px 0 0;font-size:15px;font-weight:400;line-height:1.9}
+.short::before{content:"POINT";font-family:var(--font-en);font-size:12px;letter-spacing:.18em;border:1px solid var(--color-dark);border-radius:999px;padding:2px 12px 1px}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 32px;margin-top:32px}
+.card{background:var(--color-white);border-radius:4px;padding:20px 24px 26px;display:flex;flex-direction:column;gap:16px;min-width:0;transition:box-shadow .3s ease}
+.card:hover{box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.pv{background:var(--paper);border-radius:2px;overflow:hidden}
+.pv svg{display:block;width:100%;height:auto}
+.card .body{display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:16px;font-weight:500;letter-spacing:.06em;line-height:1.5}
+.card p,.card ul{margin:0;font-size:14px;line-height:1.95;letter-spacing:.04em}
+.card ul{padding-left:1.2em}
+.card li{margin-bottom:2px}
+.card b{font-weight:700}
+.now{border-top:1px solid var(--line);padding-top:12px;color:var(--color-dark)!important}
+.now b{font-family:var(--font-en);font-weight:500!important;font-size:10.5px;letter-spacing:.14em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 9px 0;margin-right:8px;display:inline-block;line-height:1.7}
+.kv{display:grid;gap:4px;font-size:13px}
+.kv div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.kv b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);font-weight:400}
+th{color:var(--color-gray);font-weight:400;font-size:11.5px;letter-spacing:.08em}
+
+/* 図版内の文字 */
+.o{fill:none;stroke:#3f3b3a;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.o2{fill:none;stroke:#3f3b3a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dash{stroke-dasharray:6 5}
+.tx{font-family:"Noto Sans JP",sans-serif;font-weight:500;font-size:14px;fill:#3f3b3a;letter-spacing:0}
+.ts{font-family:"Noto Sans JP",sans-serif;font-weight:500;font-size:11.5px;fill:#5f5b5a;letter-spacing:0}
+.tb{font-family:"Avenir Next","Avenir","Helvetica Neue","Noto Sans JP",sans-serif;font-weight:500;font-size:22px;fill:#3f3b3a}
+
+/* 用語集 */
+.gloss{column-count:2;column-gap:48px;margin:0}
+.gloss dt{break-after:avoid}
+.gloss dd{break-inside:avoid}
+.gloss dt{font-size:14px;font-weight:500;letter-spacing:.06em;margin-top:18px}
+.gloss dd{margin:2px 0 0;font-size:13px;color:var(--color-gray);line-height:1.8;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.gloss dd a{font-family:var(--font-en);font-size:11px;letter-spacing:.1em;margin-left:6px;text-decoration:underline;text-underline-offset:3px}
+
+.refs{font-size:12px;color:var(--color-gray);line-height:1.9;border-top:1px solid var(--line);padding-top:20px;margin-top:64px}
+.copyright{font-family:var(--font-en);font-size:12px;letter-spacing:.14em;color:var(--color-gray);text-align:center;margin-top:48px}
+
+/* テーマ色（CMYKの4版） */
+i.d-c,i.d-m,i.d-y,i.d-k{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px;flex:none}
+.d-c{background:var(--c)}.d-m{background:var(--m)}.d-y{background:var(--y)}.d-k{background:var(--k)}
+.t-c{--t:var(--c);--tl:var(--c-l);--tt:var(--c)} .t-m{--t:var(--m);--tl:var(--m-l);--tt:var(--m)} .t-y{--t:var(--y);--tl:var(--y-l);--tt:var(--y-text)} .t-k{--t:var(--k);--tl:var(--k-l);--tt:var(--k)}
+.vol-h{position:relative}
+.vol-h::after{content:"";position:absolute;left:0;bottom:-1px;width:120px;height:4px;background:var(--t)}
+.badge{color:var(--tt)}
+.vol-h .tag{color:var(--tt);font-weight:500}
+.short{background:var(--tl);padding:14px 18px;border-radius:4px}
+.short::before{border-color:var(--tt);color:var(--tt);background:var(--color-white)}
+.vol .card{border-top:3px solid var(--t)}
+.num{border-top:4px solid transparent}
+.num.n-c{border-top-color:var(--c)}.num.n-m{border-top-color:var(--m)}.num.n-y{border-top-color:var(--y)}.num.n-k{border-top-color:var(--k)}
+.ix-n{display:inline-flex;align-items:center}
+.cat-btn i{margin-right:6px}
+.cat-btn[aria-pressed="true"] i.d-k{background:var(--color-light)}
+.inks{display:flex;justify-content:center;gap:6px;margin:0 0 18px}
+.inks span{width:28px;height:6px;border-radius:3px}
+
+/* 章バー（スクロールしても残る） */
+.chap{position:sticky;top:var(--header-height);z-index:8;background:rgba(245,245,245,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 0 72px}
+.chap-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:1060px;margin:0 auto;padding:10px 48px}
+.chap-row::-webkit-scrollbar{display:none}
+.chap a{flex:none;display:inline-flex;align-items:center;font-size:12.5px;letter-spacing:.06em;padding:4px 12px;border-radius:999px;border:1px solid transparent;white-space:nowrap;transition:background .2s,border-color .2s}
+.chap a i{margin-right:6px!important}
+.chap a:hover{border-color:var(--color-dark)}
+.chap a.on{background:var(--color-dark);color:var(--color-light)}
+@media (max-width:1024px){.chap-row{padding:8px 20px}}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-en);font-size:13px;letter-spacing:.14em;color:var(--color-gray);margin:0 0 40px;transition:opacity .2s}
+.back-link:hover{opacity:.6}
+.back-wrap{text-align:center;margin-top:72px}
+.back-btn{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:14px 48px;background:var(--color-dark);color:var(--color-light);transition:opacity .2s}
+.back-btn:hover{opacity:.8}
+.back-btn .en{font-family:var(--font-en);font-size:14px;letter-spacing:.14em}
+.back-btn .ja{font-size:11px;letter-spacing:.1em;opacity:.8}
+
+/* サイズ一覧 */
+.lede .scope{display:block;width:max-content;margin:0 auto 14px;font-size:13px;font-weight:500;letter-spacing:.1em;border:1px solid var(--color-dark);border-radius:999px;padding:4px 16px}
+.sz-card{padding:8px 24px 20px}
+.szlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);column-gap:40px}
+.sz{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);min-width:0}
+.shp{width:40px;height:40px}.shp rect{fill:var(--t-l,#eee);stroke:var(--t);stroke-width:1.4}
+.vol.t-k .shp rect{fill:#ecebeb}.vol.t-c .shp rect{fill:var(--c-l)}.vol.t-m .shp rect{fill:var(--m-l)}.vol.t-y .shp rect{fill:var(--y-l)}
+.nm{font-size:14px;line-height:1.55;letter-spacing:.04em;display:flex;flex-direction:column;min-width:0}
+.nm small{font-size:12px;color:var(--color-gray);letter-spacing:.02em}
+.val{display:inline-flex;align-items:baseline;gap:3px;font-family:var(--font-en);background:none;border:0;padding:6px 8px;margin:-6px -8px;border-radius:6px;cursor:pointer;color:var(--color-dark);white-space:nowrap;position:relative}
+.val:hover{background:var(--paper)}
+.val b{font-size:17px;font-weight:600;letter-spacing:.02em}.val i{font-style:normal;font-size:13px;color:var(--color-gray)}.val .u{font-size:11px;color:var(--color-gray);margin-left:2px}
+.val.done::after{content:"コピーしました";position:absolute;right:0;top:-22px;font-family:var(--font-jp);font-size:11px;background:var(--color-dark);color:#fff;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.sz-card .now{margin-top:18px}
+.search{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--color-dark);background:#fff;width:min(360px,100%);color:var(--color-gray);margin:0 auto 16px}
+.search input{border:0;outline:0;flex:1;min-width:0;font-family:var(--font-jp);font-size:14px;background:transparent;color:var(--color-dark)}
+.hit{text-align:center;font-size:13px;color:var(--color-gray);margin:0 0 16px}
+.calc{padding:24px}
+.calc-in{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.calc-in label{display:flex;align-items:center;gap:8px;font-size:14px}
+.calc-in input[type=number]{width:96px;height:40px;border:1px solid var(--color-dark);padding:0 10px;font-family:var(--font-en);font-size:16px}
+.calc-in select{height:40px;border:1px solid var(--color-dark);padding:0 8px;font-family:var(--font-jp);font-size:14px;background:#fff}
+.calc-in .chk input{width:18px;height:18px;accent-color:var(--color-dark)}
+.calc-out{margin:22px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px}
+.calc-out b{font-family:var(--font-en);font-size:30px;font-weight:600;letter-spacing:.04em}
+.calc-out span{font-size:13px;color:var(--color-gray)}
+.calc-pre{font-size:13px;color:var(--color-gray);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.calc-pre button{font-family:var(--font-jp);font-size:12px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 12px;cursor:pointer;color:var(--color-dark)}
+@media (max-width:1024px){.szlist{grid-template-columns:1fr}}
+@media (max-width:600px){.sz-card{padding:4px 16px 16px}.sz{grid-template-columns:36px 1fr auto;gap:10px}.shp{width:34px;height:34px}.val b{font-size:15px}.calc{padding:18px 16px}.calc-out b{font-size:24px}}
+[hidden]{display:none!important}
+
+.back-to-top{position:fixed;bottom:32px;right:32px;width:44px;height:44px;background:var(--color-dark);color:var(--color-light);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:50;text-decoration:none}
+.back-to-top{opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease,visibility .3s ease}
+.back-to-top.is-visible{opacity:1;visibility:visible;transform:none}
+.back-to-top.is-visible:hover{opacity:.75}
+
+/* タブレット・スマホ：左カラムをたたんで1カラムに */
+@media (max-width:1024px){
+  .side{display:none}
+  .site-header{left:0;width:100%;justify-content:space-between;padding:0 20px}
+  .site-header .mini{display:flex!important}
+  .site-header nav{width:auto}
+  .nav-list{gap:22px;padding:0;width:auto}
+  .nav-list a{font-size:13px}
+  .main{margin-left:0;width:100%;padding-top:128px}
+  .inner{padding:0 20px}
+  .grid{grid-template-columns:1fr}
+  .nums{grid-template-columns:repeat(2,1fr)}
+  .index{grid-template-columns:1fr}
+  .gloss{column-count:1}
+  .page-title{font-size:36px}
+  .page-deco{display:none}
+}
+@media (max-width:480px){
+  .nav-list{gap:14px}.nav-list a{font-size:12px}
+  .page-title{font-size:30px}.page-sub{font-size:16px}
+  .badge{font-size:44px}.vol-h h2{font-size:18px}
+  .short{grid-template-columns:1fr;gap:8px}.short::before{justify-self:start}
+  .card{padding:16px 16px 20px}
+  .site-header .mini span{display:none}
+  .num{padding:16px 14px 14px}.num .v{font-size:19px}
+  .back-to-top{bottom:20px;right:16px}
+}
+.site-header .mini{display:none;align-items:center;gap:10px;font-family:var(--font-en);font-size:13px;letter-spacing:.2em}
+.site-header .mini svg{width:18px;height:26px}
+.bx{word-break:keep-all;overflow-wrap:anywhere}
+.pager{display:flex;justify-content:space-between;align-items:center;margin:72px 0 0}
+.pager a{font-family:var(--font-en);font-size:14px;letter-spacing:.16em;color:var(--color-dark);text-decoration:none;transition:opacity .2s}
+.pager a:hover{opacity:.6}
+.pager .next{margin-left:auto}
+</style>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "サイズ早見表",
+    "description": "印刷物とWebのサイズをまとめた早見表。A判・B判、名刺、はがき、チラシ、冊子、封筒、ポスターから、Webの画面幅、OGP、SNS、広告バナーまで。mmとpxの換算計算機つき。",
+    "image": "https://shuri2525.github.io/shuri-portfolio/assets/works/note/09/hero.jpg?v=20261116-2",
+    "datePublished": "2026-11-30",
+    "dateModified": "2026-11-30",
+    "inLanguage": "ja",
+    "keywords": [
+      "DTP",
+      "Web"
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "日高朱璃",
+      "alternateName": "HIDAKA SHURI",
+      "url": "https://shuri2525.github.io/shuri-portfolio/about.html"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "日高朱璃",
+      "url": "https://shuri2525.github.io/shuri-portfolio/"
+    },
+    "mainEntityOfPage": "https://shuri2525.github.io/shuri-portfolio/note/size-guide.html"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "TOP",
+        "item": "https://shuri2525.github.io/shuri-portfolio/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "NOTE",
+        "item": "https://shuri2525.github.io/shuri-portfolio/works.html?cat=note"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "サイズ早見表",
+        "item": "https://shuri2525.github.io/shuri-portfolio/note/size-guide.html"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body id="top">
+
+<aside class="side">
+  <a href="../index.html" aria-label="TOPへ戻る">
+    <div class="side-inner">
+      <svg class="side-logo" viewBox="0 0 344.1 498.3" aria-hidden="true"><path fill="#f5f5f5" d="M171.9,168.2l-1.6,161.9S6.9,322.4,4.8,494.9l169.3,1.7c20.6-.5,32.2-2.4,47.8-6.7,40-11,120.7-55.4,117.3-162.1,0,0-4.8-158.1-167.3-159.6Z"/><path fill="none" stroke="#f5f5f5" stroke-miterlimit="10" stroke-width="9.4" d="M172.2,334.1l1.6-161.9s163.4,7.6,165.5-164.9l-169.3-1.7c-20.6.5-32.2,2.4-47.8,6.7C82.2,23.3,1.5,67.7,4.9,174.4c0,0,4.8,158.1,167.3,159.6Z"/></svg>
+      <p class="side-title">HIDAKA SHURI</p>
+    </div>
+  </a>
+</aside>
+
+<header class="site-header">
+  <a class="mini" href="../index.html"><svg viewBox="0 0 344.1 498.3" aria-hidden="true"><path fill="#3f3b3a" d="M171.9,168.2l-1.6,161.9S6.9,322.4,4.8,494.9l169.3,1.7c20.6-.5,32.2-2.4,47.8-6.7,40-11,120.7-55.4,117.3-162.1,0,0-4.8-158.1-167.3-159.6Z"/><path fill="none" stroke="#3f3b3a" stroke-miterlimit="10" stroke-width="9.4" d="M172.2,334.1l1.6-161.9s163.4,7.6,165.5-164.9l-169.3-1.7c-20.6.5-32.2,2.4-47.8,6.7C82.2,23.3,1.5,67.7,4.9,174.4c0,0,4.8,158.1,167.3,159.6Z"/></svg><span>HIDAKA SHURI</span></a>
+  <nav aria-label="サイト">
+    <ul class="nav-list">
+      <li><a href="../index.html">TOP</a></li>
+      <li><a href="../works.html">WORKS</a></li>
+      <li><a href="../about.html">ABOUT</a></li>
+      <li><a href="../contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="main">
+  <svg class="page-deco" viewBox="0 0 282.24 328.64" aria-hidden="true"><g fill="none" stroke="#3f3b3a" stroke-linecap="round" stroke-linejoin="round" stroke-width="23.59"><polyline points="117.42 240.51 43.13 240.51 43.13 276.32 146.07 276.32 146.07 316.6 11.79 316.6"/><line x1="176.69" y1="48.95" x2="178.48" y2="316.6"/><line x1="185.36" y1="99.62" x2="207.84" y2="99.62"/><polyline points="239.72 11.79 239.72 193.49"/><polyline points="239.72 223.89 239.72 316.84"/><polyline points="209.1 11.79 209.1 193.49"/><polyline points="209.1 223.89 209.1 316.84"/><polyline points="270.34 134.91 270.34 316.6"/><polyline points="270.34 70.7 270.34 37.51 251.61 37.51"/></g></svg>
+
+  <div class="inner">
+    <a class="back-link js-back" href="../works.html?cat=note">← NOTE 一覧へ戻る</a>
+    <div class="inks" aria-hidden="true"><span style="background:var(--c)"></span><span style="background:var(--m)"></span><span style="background:var(--y)"></span><span style="background:var(--k)"></span></div>
+    <p class="page-label">NOTE</p>
+    <h1 class="page-title">SIZE GUIDE</h1>
+    <p class="page-sub">サイズ早見表</p>
+    <p class="page-date">2026.11.30　# DTP　# Web</p>
+    <p class="lede"><b class="scope">印刷物 ＋ Web</b>仕事でよく使う大きさを、印刷物とWebに分けてまとめました。数字をタップするとコピーできるので、新規ドキュメントを作るときにそのまま貼り付けられます。最後に、印刷用の画像が何px必要かを計算できる換算機もつけています。</p>
+  </div>
+
+  <div class="band">
+    <div class="inner">
+      <h2 class="sec-title">INDEX</h2>
+      <p class="sec-sub">目次</p>
+      <ol class="index"><li><a href="#vol01"><span class="ix-n"><i class="d-k"></i>01</span><span><span class="bx">紙の<wbr>規格<wbr>（A判・B判）</span></span></a></li><li><a href="#vol02"><span class="ix-n"><i class="d-k"></i>02</span><span><span class="bx">印刷用紙の<wbr>原紙</span></span></a></li><li><a href="#vol03"><span class="ix-n"><i class="d-c"></i>03</span><span>名刺・カード</span></a></li><li><a href="#vol04"><span class="ix-n"><i class="d-c"></i>04</span><span>はがき・DM</span></a></li><li><a href="#vol05"><span class="ix-n"><i class="d-c"></i>05</span><span>チラシ・パンフレット</span></a></li><li><a href="#vol06"><span class="ix-n"><i class="d-c"></i>06</span><span><span class="bx">冊子・<wbr>書籍</span></span></a></li><li><a href="#vol07"><span class="ix-n"><i class="d-c"></i>07</span><span>封筒</span></a></li><li><a href="#vol08"><span class="ix-n"><i class="d-c"></i>08</span><span><span class="bx">ポスター・<wbr>大判</span></span></a></li><li><a href="#vol09"><span class="ix-n"><i class="d-m"></i>09</span><span><span class="bx">Webの<wbr>画面幅</span></span></a></li><li><a href="#vol10"><span class="ix-n"><i class="d-m"></i>10</span><span><span class="bx">Webの<wbr>画像</span></span></a></li><li><a href="#vol11"><span class="ix-n"><i class="d-y"></i>11</span><span>SNS</span></a></li><li><a href="#vol12"><span class="ix-n"><i class="d-y"></i>12</span><span>Web広告バナー</span></a></li><li><a href="#vol13"><span class="ix-n"><i class="d-k"></i>13</span><span><span class="bx">mmと<wbr>pxの<wbr>換算</span></span></a></li></ol>
+    </div>
+  </div>
+
+  <div class="inner">
+    <h2 class="sec-title">KEY NUMBERS</h2>
+    <p class="sec-sub">よく使う数字</p>
+    <div class="nums"><div class="num n-c"><span class="v">91×55</span><span class="l">名刺</span><span class="s">日本の標準サイズ（mm）</span><a href="#vol03">03 名刺</a></div><div class="num n-k"><span class="v">3mm</span><span class="l">裁ち落とし</span><span class="s">仕上がりの外へ伸ばす</span><a href="#vol01">01 A判・B判</a></div><div class="num n-c"><span class="v">100×148</span><span class="l">はがき</span><span class="s">年賀状・DM（mm）</span><a href="#vol04">04 はがき</a></div><div class="num n-k"><span class="v">1：√2</span><span class="l">A判・B判の比率</span><span class="s">半分にしても形が同じ</span><a href="#vol01">01 A判・B判</a></div><div class="num n-m"><span class="v">375</span><span class="l">スマホの作業幅</span><span class="s">px。2倍で書き出す</span><a href="#vol09">09 画面幅</a></div><div class="num n-m"><span class="v">1200×630</span><span class="l">OGP画像</span><span class="s">シェアしたときの画像（px）</span><a href="#vol10">10 Web画像</a></div><div class="num n-y"><span class="v">1080×1350</span><span class="l">Instagram</span><span class="s">フィードの縦長 4：5（px）</span><a href="#vol11">11 SNS</a></div><div class="num n-y"><span class="v">300×250</span><span class="l">レクタングル</span><span class="s">広告バナーの定番（px）</span><a href="#vol12">12 広告</a></div></div>
+  </div>
+
+  <nav class="chap" aria-label="各回へ移動" style="margin-top:96px"><div class="chap-row"><a href="#vol01" data-n="01"><i class="d-k"></i>01 A判・B判</a><a href="#vol02" data-n="02"><i class="d-k"></i>02 原紙</a><a href="#vol03" data-n="03"><i class="d-c"></i>03 名刺</a><a href="#vol04" data-n="04"><i class="d-c"></i>04 はがき</a><a href="#vol05" data-n="05"><i class="d-c"></i>05 チラシ</a><a href="#vol06" data-n="06"><i class="d-c"></i>06 冊子</a><a href="#vol07" data-n="07"><i class="d-c"></i>07 封筒</a><a href="#vol08" data-n="08"><i class="d-c"></i>08 ポスター</a><a href="#vol09" data-n="09"><i class="d-m"></i>09 画面幅</a><a href="#vol10" data-n="10"><i class="d-m"></i>10 Web画像</a><a href="#vol11" data-n="11"><i class="d-y"></i>11 SNS</a><a href="#vol12" data-n="12"><i class="d-y"></i>12 広告</a><a href="#vol13" data-n="13"><i class="d-k"></i>13 換算</a></div></nav>
+  <div class="inner">
+    <h2 class="sec-title">CONTENTS</h2>
+    <p class="sec-sub">テーマで絞り込む</p>
+    <label class="search"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" id="q" placeholder="名前や数字で探す（例：名刺、1080）" aria-label="サイズを検索"></label>
+    <p class="hit" id="hit" hidden></p>
+    <div class="cats" role="group" aria-label="テーマで絞り込む">
+      <button class="cat-btn" type="button" id="f-all" data-f="all" aria-pressed="true"># ALL</button>
+      <button class="cat-btn" type="button" id="f-k" data-f="k" aria-pressed="false"><i class="d-k"></i># 紙の規格</button>
+      <button class="cat-btn" type="button" id="f-c" data-f="c" aria-pressed="false"><i class="d-c"></i># 印刷物</button>
+      <button class="cat-btn" type="button" id="f-m" data-f="m" aria-pressed="false"><i class="d-m"></i># Web</button>
+      <button class="cat-btn" type="button" id="f-y" data-f="y" aria-pressed="false"><i class="d-y"></i># SNS・広告</button>
+    </div>
+    <p class="cat-note">左の図形は縦横の比率です。数字をタップするとコピーできます</p>
+
+    
+<section class="vol t-k" id="vol01" data-t="k"><div class="vol-h"><div class="badge">01</div><span class="tag"># 紙の規格</span><h2><span class="bx">紙の<wbr>規格<wbr>（A判・B判）</span></h2></div><p class="short">紙の大きさの基本は、国際規格のA判と、日本の規格のB判です。どちらも半分にすると1つ下の番号になり、縦横の比率（1：√2）は変わりません。B判のほうがひと回り大きいと覚えておくと便利です。</p><article class="card sz-card"><ul class="szlist"><li class="sz" data-q="a0 841×1,189 841x1189 a判の元。面積がちょうど1㎡"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.4" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">A0<small>A判の元。面積がちょうど1㎡</small></span><button type="button" class="val" data-copy="841×1189mm" aria-label="A0 841×1,189mm をコピー"><b>841</b><i>×</i><b>1,189</b><span class="u">mm</span></button></li><li class="sz" data-q="a1 594×841 594x841 大判ポスター"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">A1<small>大判ポスター</small></span><button type="button" class="val" data-copy="594×841mm" aria-label="A1 594×841mm をコピー"><b>594</b><i>×</i><b>841</b><span class="u">mm</span></button></li><li class="sz" data-q="a2 420×594 420x594 ポスター・掲示物"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.4" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">A2<small>ポスター・掲示物</small></span><button type="button" class="val" data-copy="420×594mm" aria-label="A2 420×594mm をコピー"><b>420</b><i>×</i><b>594</b><span class="u">mm</span></button></li><li class="sz" data-q="a3 297×420 297x420 小さめのポスター・図面"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.4" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">A3<small>小さめのポスター・図面</small></span><button type="button" class="val" data-copy="297×420mm" aria-label="A3 297×420mm をコピー"><b>297</b><i>×</i><b>420</b><span class="u">mm</span></button></li><li class="sz" data-q="a4 210×297 210x297 チラシ・資料・カタログ"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.4" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">A4<small>チラシ・資料・カタログ</small></span><button type="button" class="val" data-copy="210×297mm" aria-label="A4 210×297mm をコピー"><b>210</b><i>×</i><b>297</b><span class="u">mm</span></button></li><li class="sz" data-q="a5 148×210 148x210 パンフ・手帳・教科書"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="31.0" height="44.0" rx="1.5"/></svg><span class="nm">A5<small>パンフ・手帳・教科書</small></span><button type="button" class="val" data-copy="148×210mm" aria-label="A5 148×210mm をコピー"><b>148</b><i>×</i><b>210</b><span class="u">mm</span></button></li><li class="sz" data-q="a6 105×148 105x148 文庫本・ポストカード"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.4" y="2.0" width="31.2" height="44.0" rx="1.5"/></svg><span class="nm">A6<small>文庫本・ポストカード</small></span><button type="button" class="val" data-copy="105×148mm" aria-label="A6 105×148mm をコピー"><b>105</b><i>×</i><b>148</b><span class="u">mm</span></button></li><li class="sz" data-q="a7 74×105 74x105 ポケットメモ"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="31.0" height="44.0" rx="1.5"/></svg><span class="nm">A7<small>ポケットメモ</small></span><button type="button" class="val" data-copy="74×105mm" aria-label="A7 74×105mm をコピー"><b>74</b><i>×</i><b>105</b><span class="u">mm</span></button></li><li class="sz" data-q="b0 1,030×1,456 1030x1456 b判の元。面積が1.5㎡"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.4" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">B0<small>B判の元。面積が1.5㎡</small></span><button type="button" class="val" data-copy="1030×1456mm" aria-label="B0 1,030×1,456mm をコピー"><b>1,030</b><i>×</i><b>1,456</b><span class="u">mm</span></button></li><li class="sz" data-q="b1 728×1,030 728x1030 駅貼りポスター"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">B1<small>駅貼りポスター</small></span><button type="button" class="val" data-copy="728×1030mm" aria-label="B1 728×1,030mm をコピー"><b>728</b><i>×</i><b>1,030</b><span class="u">mm</span></button></li><li class="sz" data-q="b2 515×728 515x728 店頭・院内ポスター"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.4" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">B2<small>店頭・院内ポスター</small></span><button type="button" class="val" data-copy="515×728mm" aria-label="B2 515×728mm をコピー"><b>515</b><i>×</i><b>728</b><span class="u">mm</span></button></li><li class="sz" data-q="b3 364×515 364x515 大判チラシ・ポスター"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">B3<small>大判チラシ・ポスター</small></span><button type="button" class="val" data-copy="364×515mm" aria-label="B3 364×515mm をコピー"><b>364</b><i>×</i><b>515</b><span class="u">mm</span></button></li><li class="sz" data-q="b4 257×364 257x364 新聞折込チラシ"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">B4<small>新聞折込チラシ</small></span><button type="button" class="val" data-copy="257×364mm" aria-label="B4 257×364mm をコピー"><b>257</b><i>×</i><b>364</b><span class="u">mm</span></button></li><li class="sz" data-q="b5 182×257 182x257 雑誌・ノート"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.4" y="2.0" width="31.2" height="44.0" rx="1.5"/></svg><span class="nm">B5<small>雑誌・ノート</small></span><button type="button" class="val" data-copy="182×257mm" aria-label="B5 182×257mm をコピー"><b>182</b><i>×</i><b>257</b><span class="u">mm</span></button></li><li class="sz" data-q="b6 128×182 128x182 単行本・手帳"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="30.9" height="44.0" rx="1.5"/></svg><span class="nm">B6<small>単行本・手帳</small></span><button type="button" class="val" data-copy="128×182mm" aria-label="B6 128×182mm をコピー"><b>128</b><i>×</i><b>182</b><span class="u">mm</span></button></li><li class="sz" data-q="b7 91×128 91x128 小さなカード"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.4" y="2.0" width="31.3" height="44.0" rx="1.5"/></svg><span class="nm">B7<small>小さなカード</small></span><button type="button" class="val" data-copy="91×128mm" aria-label="B7 91×128mm をコピー"><b>91</b><i>×</i><b>128</b><span class="u">mm</span></button></li></ul><p class="now"><b>メモ</b>B判は日本（JIS）の規格です。海外のB判（ISO）とは少し大きさが違うので、海外向けのデータは注意します。</p></article></section>
+
+<section class="vol t-k" id="vol02" data-t="k"><div class="vol-h"><div class="badge">02</div><span class="tag"># 紙の規格</span><h2><span class="bx">印刷用紙の<wbr>原紙</span></h2></div><p class="short">印刷所では、仕上がりより大きな「原紙」に何面かをまとめて刷り、断裁します。どの原紙から何枚とれるか（取り都合）で、紙の値段や無駄が変わります。</p><article class="card sz-card"><ul class="szlist"><li class="sz" data-q="四六判 788×1,091 788x1091 b判の仕上がりがとりやすい。いちばん流通している"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.1" y="2.0" width="31.8" height="44.0" rx="1.5"/></svg><span class="nm">四六判<small>B判の仕上がりがとりやすい。いちばん流通している</small></span><button type="button" class="val" data-copy="788×1091mm" aria-label="四六判 788×1,091mm をコピー"><b>788</b><i>×</i><b>1,091</b><span class="u">mm</span></button></li><li class="sz" data-q="菊判 636×939 636x939 a判の仕上がりがとりやすい"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="9.1" y="2.0" width="29.8" height="44.0" rx="1.5"/></svg><span class="nm">菊判<small>A判の仕上がりがとりやすい</small></span><button type="button" class="val" data-copy="636×939mm" aria-label="菊判 636×939mm をコピー"><b>636</b><i>×</i><b>939</b><span class="u">mm</span></button></li><li class="sz" data-q="a列本判 625×880 625x880 a判用の原紙"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.4" y="2.0" width="31.2" height="44.0" rx="1.5"/></svg><span class="nm">A列本判<small>A判用の原紙</small></span><button type="button" class="val" data-copy="625×880mm" aria-label="A列本判 625×880mm をコピー"><b>625</b><i>×</i><b>880</b><span class="u">mm</span></button></li><li class="sz" data-q="b列本判 765×1,085 765x1085 b判用の原紙"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="31.0" height="44.0" rx="1.5"/></svg><span class="nm">B列本判<small>B判用の原紙</small></span><button type="button" class="val" data-copy="765×1085mm" aria-label="B列本判 765×1,085mm をコピー"><b>765</b><i>×</i><b>1,085</b><span class="u">mm</span></button></li></ul><p class="now"><b>メモ</b>紙の厚さを表す「連量」（四六判 90kg など）も、原紙の大きさが基準です。同じ紙でも、四六判と菊判では数字が変わります。</p></article></section>
+
+<section class="vol t-c" id="vol03" data-t="c"><div class="vol-h"><div class="badge">03</div><span class="tag"># 印刷物</span><h2>名刺・カード</h2></div><p class="short">名刺やカード類は、名刺入れや財布に入る大きさが基本です。日本と海外で標準の大きさが少し違います。</p><article class="card sz-card"><ul class="szlist"><li class="sz" data-q="名刺（日本の標準） 91×55 91x55 いちばん一般的。ショップカードも同じが多い"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="10.7" width="44.0" height="26.6" rx="1.5"/></svg><span class="nm">名刺（日本の標準）<small>いちばん一般的。ショップカードも同じが多い</small></span><button type="button" class="val" data-copy="91×55mm" aria-label="名刺（日本の標準） 91×55mm をコピー"><b>91</b><i>×</i><b>55</b><span class="u">mm</span></button></li><li class="sz" data-q="名刺（欧米サイズ） 89×51 89x51 海外向け・3.5×2インチ"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="11.4" width="44.0" height="25.2" rx="1.5"/></svg><span class="nm">名刺（欧米サイズ）<small>海外向け・3.5×2インチ</small></span><button type="button" class="val" data-copy="89×51mm" aria-label="名刺（欧米サイズ） 89×51mm をコピー"><b>89</b><i>×</i><b>51</b><span class="u">mm</span></button></li><li class="sz" data-q="二つ折り名刺（展開） 182×55 182x55 折ると91×55になる"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="17.4" width="44.0" height="13.3" rx="1.5"/></svg><span class="nm">二つ折り名刺（展開）<small>折ると91×55になる</small></span><button type="button" class="val" data-copy="182×55mm" aria-label="二つ折り名刺（展開） 182×55mm をコピー"><b>182</b><i>×</i><b>55</b><span class="u">mm</span></button></li><li class="sz" data-q="カード型（クレジットカード） 85.6×54 85.6x54 会員証・ポイントカード"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="10.1" width="44.0" height="27.8" rx="1.5"/></svg><span class="nm">カード型（クレジットカード）<small>会員証・ポイントカード</small></span><button type="button" class="val" data-copy="85.6×54mm" aria-label="カード型（クレジットカード） 85.6×54mm をコピー"><b>85.6</b><i>×</i><b>54</b><span class="u">mm</span></button></li></ul></article></section>
+
+<section class="vol t-c" id="vol04" data-t="c"><div class="vol-h"><div class="badge">04</div><span class="tag"># 印刷物</span><h2>はがき・DM</h2></div><p class="short">郵便で送るものは、郵便のきまりに収まる大きさにします。定形郵便の範囲を超えると料金が上がるので、DMを企画するときは最初に確認します。</p><article class="card sz-card"><ul class="szlist"><li class="sz" data-q="はがき 100×148 100x148 年賀状・dm・ポストカード"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="9.1" y="2.0" width="29.7" height="44.0" rx="1.5"/></svg><span class="nm">はがき<small>年賀状・DM・ポストカード</small></span><button type="button" class="val" data-copy="100×148mm" aria-label="はがき 100×148mm をコピー"><b>100</b><i>×</i><b>148</b><span class="u">mm</span></button></li><li class="sz" data-q="往復はがき（展開） 200×148 200x148 返信用と往信用がつながった形"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="7.7" width="44.0" height="32.6" rx="1.5"/></svg><span class="nm">往復はがき（展開）<small>返信用と往信用がつながった形</small></span><button type="button" class="val" data-copy="200×148mm" aria-label="往復はがき（展開） 200×148mm をコピー"><b>200</b><i>×</i><b>148</b><span class="u">mm</span></button></li><li class="sz" data-q="定形郵便の最大 120×235 120x235 長形3号の封筒と同じ。厚さ1cm・50gまで"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="12.8" y="2.0" width="22.5" height="44.0" rx="1.5"/></svg><span class="nm">定形郵便の最大<small>長形3号の封筒と同じ。厚さ1cm・50gまで</small></span><button type="button" class="val" data-copy="120×235mm" aria-label="定形郵便の最大 120×235mm をコピー"><b>120</b><i>×</i><b>235</b><span class="u">mm</span></button></li><li class="sz" data-q="定形郵便の最小 90×140 90x140 これより小さいと送れない"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="9.9" y="2.0" width="28.3" height="44.0" rx="1.5"/></svg><span class="nm">定形郵便の最小<small>これより小さいと送れない</small></span><button type="button" class="val" data-copy="90×140mm" aria-label="定形郵便の最小 90×140mm をコピー"><b>90</b><i>×</i><b>140</b><span class="u">mm</span></button></li></ul><p class="now"><b>メモ</b>郵便のきまり（大きさ・重さ・料金）は変わることがあります。DMの企画では、日本郵便の最新の案内を確認します。</p></article></section>
+
+<section class="vol t-c" id="vol05" data-t="c"><div class="vol-h"><div class="badge">05</div><span class="tag"># 印刷物</span><h2>チラシ・パンフレット</h2></div><p class="short">チラシはA4とB4が定番です。折りパンフは、広げた大きさ（展開）と折った大きさ（仕上がり）の両方を確認します。</p><article class="card sz-card"><ul class="szlist"><li class="sz" data-q="a4チラシ 210×297 210x297 いちばん定番。ポスティングにも"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.4" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">A4チラシ<small>いちばん定番。ポスティングにも</small></span><button type="button" class="val" data-copy="210×297mm" aria-label="A4チラシ 210×297mm をコピー"><b>210</b><i>×</i><b>297</b><span class="u">mm</span></button></li><li class="sz" data-q="b4チラシ 257×364 257x364 新聞折込の定番"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">B4チラシ<small>新聞折込の定番</small></span><button type="button" class="val" data-copy="257×364mm" aria-label="B4チラシ 257×364mm をコピー"><b>257</b><i>×</i><b>364</b><span class="u">mm</span></button></li><li class="sz" data-q="b3チラシ 364×515 364x515 大判の折込・店内掲示"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">B3チラシ<small>大判の折込・店内掲示</small></span><button type="button" class="val" data-copy="364×515mm" aria-label="B3チラシ 364×515mm をコピー"><b>364</b><i>×</i><b>515</b><span class="u">mm</span></button></li><li class="sz" data-q="a4二つ折り（仕上がり） 148×210 148x210 展開a3 → a4／展開a4 → a5"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="31.0" height="44.0" rx="1.5"/></svg><span class="nm">A4二つ折り（仕上がり）<small>展開A3 → A4／展開A4 → A5</small></span><button type="button" class="val" data-copy="148×210mm" aria-label="A4二つ折り（仕上がり） 148×210mm をコピー"><b>148</b><i>×</i><b>210</b><span class="u">mm</span></button></li><li class="sz" data-q="a4巻三つ折り（仕上がり） 100×210 100x210 面の幅 100・100・97（折り込む面だけ短く）"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="13.5" y="2.0" width="21.0" height="44.0" rx="1.5"/></svg><span class="nm">A4巻三つ折り（仕上がり）<small>面の幅 100・100・97（折り込む面だけ短く）</small></span><button type="button" class="val" data-copy="100×210mm" aria-label="A4巻三つ折り（仕上がり） 100×210mm をコピー"><b>100</b><i>×</i><b>210</b><span class="u">mm</span></button></li><li class="sz" data-q="a4 z折り（仕上がり） 99×210 99x210 面の幅は3面とも同じ 99"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="13.6" y="2.0" width="20.7" height="44.0" rx="1.5"/></svg><span class="nm">A4 Z折り（仕上がり）<small>面の幅は3面とも同じ 99</small></span><button type="button" class="val" data-copy="99×210mm" aria-label="A4 Z折り（仕上がり） 99×210mm をコピー"><b>99</b><i>×</i><b>210</b><span class="u">mm</span></button></li></ul></article></section>
+
+<section class="vol t-c" id="vol06" data-t="c"><div class="vol-h"><div class="badge">06</div><span class="tag"># 印刷物</span><h2><span class="bx">冊子・<wbr>書籍</span></h2></div><p class="short">冊子や本は、目的と読む場面で大きさが決まっています。同じA5でも、教科書・文芸誌・パンフと用途がいろいろです。</p><article class="card sz-card"><ul class="szlist"><li class="sz" data-q="a4判 210×297 210x297 カタログ・会社案内・写真集"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.4" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">A4判<small>カタログ・会社案内・写真集</small></span><button type="button" class="val" data-copy="210×297mm" aria-label="A4判 210×297mm をコピー"><b>210</b><i>×</i><b>297</b><span class="u">mm</span></button></li><li class="sz" data-q="ab判 210×257 210x257 情報誌・ムック"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="6.0" y="2.0" width="36.0" height="44.0" rx="1.5"/></svg><span class="nm">AB判<small>情報誌・ムック</small></span><button type="button" class="val" data-copy="210×257mm" aria-label="AB判 210×257mm をコピー"><b>210</b><i>×</i><b>257</b><span class="u">mm</span></button></li><li class="sz" data-q="b5判 182×257 182x257 週刊誌・教科書・ノート"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.4" y="2.0" width="31.2" height="44.0" rx="1.5"/></svg><span class="nm">B5判<small>週刊誌・教科書・ノート</small></span><button type="button" class="val" data-copy="182×257mm" aria-label="B5判 182×257mm をコピー"><b>182</b><i>×</i><b>257</b><span class="u">mm</span></button></li><li class="sz" data-q="a5判 148×210 148x210 教科書・文芸誌・冊子"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="31.0" height="44.0" rx="1.5"/></svg><span class="nm">A5判<small>教科書・文芸誌・冊子</small></span><button type="button" class="val" data-copy="148×210mm" aria-label="A5判 148×210mm をコピー"><b>148</b><i>×</i><b>210</b><span class="u">mm</span></button></li><li class="sz" data-q="菊判 150×220 150x220 単行本"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="9.0" y="2.0" width="30.0" height="44.0" rx="1.5"/></svg><span class="nm">菊判<small>単行本</small></span><button type="button" class="val" data-copy="150×220mm" aria-label="菊判 150×220mm をコピー"><b>150</b><i>×</i><b>220</b><span class="u">mm</span></button></li><li class="sz" data-q="四六判 127×188 127x188 単行本の定番"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="9.1" y="2.0" width="29.7" height="44.0" rx="1.5"/></svg><span class="nm">四六判<small>単行本の定番</small></span><button type="button" class="val" data-copy="127×188mm" aria-label="四六判 127×188mm をコピー"><b>127</b><i>×</i><b>188</b><span class="u">mm</span></button></li><li class="sz" data-q="b6判 128×182 128x182 単行本・コミック"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="30.9" height="44.0" rx="1.5"/></svg><span class="nm">B6判<small>単行本・コミック</small></span><button type="button" class="val" data-copy="128×182mm" aria-label="B6判 128×182mm をコピー"><b>128</b><i>×</i><b>182</b><span class="u">mm</span></button></li><li class="sz" data-q="新書判 103×182 103x182 新書"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="11.5" y="2.0" width="24.9" height="44.0" rx="1.5"/></svg><span class="nm">新書判<small>新書</small></span><button type="button" class="val" data-copy="103×182mm" aria-label="新書判 103×182mm をコピー"><b>103</b><i>×</i><b>182</b><span class="u">mm</span></button></li><li class="sz" data-q="文庫判（a6） 105×148 105x148 文庫本"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.4" y="2.0" width="31.2" height="44.0" rx="1.5"/></svg><span class="nm">文庫判（A6）<small>文庫本</small></span><button type="button" class="val" data-copy="105×148mm" aria-label="文庫判（A6） 105×148mm をコピー"><b>105</b><i>×</i><b>148</b><span class="u">mm</span></button></li></ul><p class="now"><b>メモ</b>中綴じの冊子は、ページ数が4の倍数（表紙を含む）になります。</p></article></section>
+
+<section class="vol t-c" id="vol07" data-t="c"><div class="vol-h"><div class="badge">07</div><span class="tag"># 印刷物</span><h2>封筒</h2></div><p class="short">封筒は、中に入れるものから選びます。A4の書類を三つ折りにするか、折らずに入れるかで大きさが変わります。</p><article class="card sz-card"><ul class="szlist"><li class="sz" data-q="長形3号 120×235 120x235 a4三つ折り。定形郵便の最大"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="12.8" y="2.0" width="22.5" height="44.0" rx="1.5"/></svg><span class="nm">長形3号<small>A4三つ折り。定形郵便の最大</small></span><button type="button" class="val" data-copy="120×235mm" aria-label="長形3号 120×235mm をコピー"><b>120</b><i>×</i><b>235</b><span class="u">mm</span></button></li><li class="sz" data-q="長形4号 90×205 90x205 b5三つ折り"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="14.3" y="2.0" width="19.3" height="44.0" rx="1.5"/></svg><span class="nm">長形4号<small>B5三つ折り</small></span><button type="button" class="val" data-copy="90×205mm" aria-label="長形4号 90×205mm をコピー"><b>90</b><i>×</i><b>205</b><span class="u">mm</span></button></li><li class="sz" data-q="角形2号 240×332 240x332 a4を折らずに入れる"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.1" y="2.0" width="31.8" height="44.0" rx="1.5"/></svg><span class="nm">角形2号<small>A4を折らずに入れる</small></span><button type="button" class="val" data-copy="240×332mm" aria-label="角形2号 240×332mm をコピー"><b>240</b><i>×</i><b>332</b><span class="u">mm</span></button></li><li class="sz" data-q="角形20号 229×324 229x324 a4ぴったり"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">角形20号<small>A4ぴったり</small></span><button type="button" class="val" data-copy="229×324mm" aria-label="角形20号 229×324mm をコピー"><b>229</b><i>×</i><b>324</b><span class="u">mm</span></button></li><li class="sz" data-q="洋形2号 114×162 114x162 はがき・カード・招待状"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="31.0" height="44.0" rx="1.5"/></svg><span class="nm">洋形2号<small>はがき・カード・招待状</small></span><button type="button" class="val" data-copy="114×162mm" aria-label="洋形2号 114×162mm をコピー"><b>114</b><i>×</i><b>162</b><span class="u">mm</span></button></li><li class="sz" data-q="洋長3号 120×235 120x235 横向きの長3。案内状・dm"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="12.8" y="2.0" width="22.5" height="44.0" rx="1.5"/></svg><span class="nm">洋長3号<small>横向きの長3。案内状・DM</small></span><button type="button" class="val" data-copy="120×235mm" aria-label="洋長3号 120×235mm をコピー"><b>120</b><i>×</i><b>235</b><span class="u">mm</span></button></li></ul></article></section>
+
+<section class="vol t-c" id="vol08" data-t="c"><div class="vol-h"><div class="badge">08</div><span class="tag"># 印刷物</span><h2><span class="bx">ポスター・<wbr>大判</span></h2></div><p class="short">ポスターは、貼る場所と見る距離で大きさを選びます。遠くから見るものほど、文字も大きくします。</p><article class="card sz-card"><ul class="szlist"><li class="sz" data-q="b1ポスター 728×1,030 728x1030 駅貼り・大型掲示"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">B1ポスター<small>駅貼り・大型掲示</small></span><button type="button" class="val" data-copy="728×1030mm" aria-label="B1ポスター 728×1,030mm をコピー"><b>728</b><i>×</i><b>1,030</b><span class="u">mm</span></button></li><li class="sz" data-q="b2ポスター 515×728 515x728 店頭・院内・イベント"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.4" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">B2ポスター<small>店頭・院内・イベント</small></span><button type="button" class="val" data-copy="515×728mm" aria-label="B2ポスター 515×728mm をコピー"><b>515</b><i>×</i><b>728</b><span class="u">mm</span></button></li><li class="sz" data-q="b3ポスター 364×515 364x515 中吊り・小さな掲示"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">B3ポスター<small>中吊り・小さな掲示</small></span><button type="button" class="val" data-copy="364×515mm" aria-label="B3ポスター 364×515mm をコピー"><b>364</b><i>×</i><b>515</b><span class="u">mm</span></button></li><li class="sz" data-q="a1ポスター 594×841 594x841 学会・展示"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.5" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">A1ポスター<small>学会・展示</small></span><button type="button" class="val" data-copy="594×841mm" aria-label="A1ポスター 594×841mm をコピー"><b>594</b><i>×</i><b>841</b><span class="u">mm</span></button></li><li class="sz" data-q="a2ポスター 420×594 420x594 店内・掲示板"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.4" y="2.0" width="31.1" height="44.0" rx="1.5"/></svg><span class="nm">A2ポスター<small>店内・掲示板</small></span><button type="button" class="val" data-copy="420×594mm" aria-label="A2ポスター 420×594mm をコピー"><b>420</b><i>×</i><b>594</b><span class="u">mm</span></button></li><li class="sz" data-q="のぼり旗（一般的） 600×1,800 600x1800 店頭・イベント。メーカーで違う"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="16.7" y="2.0" width="14.7" height="44.0" rx="1.5"/></svg><span class="nm">のぼり旗（一般的）<small>店頭・イベント。メーカーで違う</small></span><button type="button" class="val" data-copy="600×1800mm" aria-label="のぼり旗（一般的） 600×1,800mm をコピー"><b>600</b><i>×</i><b>1,800</b><span class="u">mm</span></button></li></ul></article></section>
+
+<section class="vol t-m" id="vol09" data-t="m"><div class="vol-h"><div class="badge">09</div><span class="tag"># Web</span><h2><span class="bx">Webの<wbr>画面幅</span></h2></div><p class="short">Webのデザインは、画面の幅（CSSのpx）で考えます。機種ごとに少しずつ違うので、幅の「範囲」でとらえて、どの幅でも崩れないように作ります。</p><article class="card sz-card"><ul class="szlist"><li class="sz" data-q="スマホ（よく使う作業幅） 375×812 375x812 デザインはこの幅か390で作ることが多い"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="13.8" y="2.0" width="20.3" height="44.0" rx="1.5"/></svg><span class="nm">スマホ（よく使う作業幅）<small>デザインはこの幅か390で作ることが多い</small></span><button type="button" class="val" data-copy="375×812px" aria-label="スマホ（よく使う作業幅） 375×812px をコピー"><b>375</b><i>×</i><b>812</b><span class="u">px</span></button></li><li class="sz" data-q="スマホ（大きめ） 430×932 430x932 スマホはだいたい360〜430"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="13.8" y="2.0" width="20.3" height="44.0" rx="1.5"/></svg><span class="nm">スマホ（大きめ）<small>スマホはだいたい360〜430</small></span><button type="button" class="val" data-copy="430×932px" aria-label="スマホ（大きめ） 430×932px をコピー"><b>430</b><i>×</i><b>932</b><span class="u">px</span></button></li><li class="sz" data-q="タブレット（縦） 768×1,024 768x1024 タブレットは768〜1024"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="7.5" y="2.0" width="33.0" height="44.0" rx="1.5"/></svg><span class="nm">タブレット（縦）<small>タブレットは768〜1024</small></span><button type="button" class="val" data-copy="768×1024px" aria-label="タブレット（縦） 768×1,024px をコピー"><b>768</b><i>×</i><b>1,024</b><span class="u">px</span></button></li><li class="sz" data-q="ノートpc 1,366×768 1366x768 pcは1280〜1920"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="11.6" width="44.0" height="24.7" rx="1.5"/></svg><span class="nm">ノートPC<small>PCは1280〜1920</small></span><button type="button" class="val" data-copy="1366×768px" aria-label="ノートPC 1,366×768px をコピー"><b>1,366</b><i>×</i><b>768</b><span class="u">px</span></button></li><li class="sz" data-q="デスクトップpc 1,920×1,080 1920x1080 フルhd"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="11.6" width="44.0" height="24.8" rx="1.5"/></svg><span class="nm">デスクトップPC<small>フルHD</small></span><button type="button" class="val" data-copy="1920×1080px" aria-label="デスクトップPC 1,920×1,080px をコピー"><b>1,920</b><i>×</i><b>1,080</b><span class="u">px</span></button></li><li class="sz" data-q="コンテンツの幅（pc） 1,200×800 1200x800 文章や画像は960〜1200に収めると読みやすい"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="9.3" width="44.0" height="29.3" rx="1.5"/></svg><span class="nm">コンテンツの幅（PC）<small>文章や画像は960〜1200に収めると読みやすい</small></span><button type="button" class="val" data-copy="1200×800px" aria-label="コンテンツの幅（PC） 1,200×800px をコピー"><b>1,200</b><i>×</i><b>800</b><span class="u">px</span></button></li></ul><p class="now"><b>メモ</b>画像は、表示する大きさの2倍で書き出すと、スマホの高精細な画面でもぼやけません（例：幅375で見せる画像は750で作る）。</p></article></section>
+
+<section class="vol t-m" id="vol10" data-t="m"><div class="vol-h"><div class="badge">10</div><span class="tag"># Web</span><h2><span class="bx">Webの<wbr>画像</span></h2></div><p class="short">サイトの中で決まった大きさが必要な画像です。SNSでシェアされたときの画像（OGP）や、ブラウザのタブに出るアイコンは、作り忘れやすいので注意します。</p><article class="card sz-card"><ul class="szlist"><li class="sz" data-q="ogp画像（シェア用） 1,200×630 1200x630 snsでurlをシェアしたときの画像"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="12.4" width="44.0" height="23.1" rx="1.5"/></svg><span class="nm">OGP画像（シェア用）<small>SNSでURLをシェアしたときの画像</small></span><button type="button" class="val" data-copy="1200×630px" aria-label="OGP画像（シェア用） 1,200×630px をコピー"><b>1,200</b><i>×</i><b>630</b><span class="u">px</span></button></li><li class="sz" data-q="メインビジュアル（pc） 1,920×1,080 1920x1080 16：9。中央に大事なものを"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="11.6" width="44.0" height="24.8" rx="1.5"/></svg><span class="nm">メインビジュアル（PC）<small>16：9。中央に大事なものを</small></span><button type="button" class="val" data-copy="1920×1080px" aria-label="メインビジュアル（PC） 1,920×1,080px をコピー"><b>1,920</b><i>×</i><b>1,080</b><span class="u">px</span></button></li><li class="sz" data-q="メインビジュアル（sp） 750×1,000 750x1000 表示幅375の2倍で作る"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="7.5" y="2.0" width="33.0" height="44.0" rx="1.5"/></svg><span class="nm">メインビジュアル（SP）<small>表示幅375の2倍で作る</small></span><button type="button" class="val" data-copy="750×1000px" aria-label="メインビジュアル（SP） 750×1,000px をコピー"><b>750</b><i>×</i><b>1,000</b><span class="u">px</span></button></li><li class="sz" data-q="ファビコン 32×32 32x32 タブに出るアイコン。svgもある"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="2.0" width="44.0" height="44.0" rx="1.5"/></svg><span class="nm">ファビコン<small>タブに出るアイコン。SVGもある</small></span><button type="button" class="val" data-copy="32×32px" aria-label="ファビコン 32×32px をコピー"><b>32</b><i>×</i><b>32</b><span class="u">px</span></button></li><li class="sz" data-q="apple-touch-icon 180×180 180x180 iphoneのホーム画面に追加したときのアイコン"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="2.0" width="44.0" height="44.0" rx="1.5"/></svg><span class="nm">apple-touch-icon<small>iPhoneのホーム画面に追加したときのアイコン</small></span><button type="button" class="val" data-copy="180×180px" aria-label="apple-touch-icon 180×180px をコピー"><b>180</b><i>×</i><b>180</b><span class="u">px</span></button></li><li class="sz" data-q="メールマガジンの幅 600×800 600x800 画像は2倍の1200で作る"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="7.5" y="2.0" width="33.0" height="44.0" rx="1.5"/></svg><span class="nm">メールマガジンの幅<small>画像は2倍の1200で作る</small></span><button type="button" class="val" data-copy="600×800px" aria-label="メールマガジンの幅 600×800px をコピー"><b>600</b><i>×</i><b>800</b><span class="u">px</span></button></li></ul></article></section>
+
+<section class="vol t-y" id="vol11" data-t="y"><div class="vol-h"><div class="badge">11</div><span class="tag"># SNS・広告</span><h2>SNS</h2></div><p class="short">SNSの画像は、投稿・アイコン・ヘッダーで大きさも比率も違います。仕様はよく変わるので、作る前に各SNSの公式の案内も確認します（2026年11月時点の目安）。</p><article class="card sz-card"><ul class="szlist"><li class="sz" data-q="instagram フィード（縦） 1,080×1,350 1080x1350 4：5。いちばん使いやすい定番"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="6.4" y="2.0" width="35.2" height="44.0" rx="1.5"/></svg><span class="nm">Instagram フィード（縦）<small>4：5。いちばん使いやすい定番</small></span><button type="button" class="val" data-copy="1080×1350px" aria-label="Instagram フィード（縦） 1,080×1,350px をコピー"><b>1,080</b><i>×</i><b>1,350</b><span class="u">px</span></button></li><li class="sz" data-q="instagram フィード（3：4） 1,080×1,440 1080x1440 プロフィールの一覧の形と同じ比率"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="7.5" y="2.0" width="33.0" height="44.0" rx="1.5"/></svg><span class="nm">Instagram フィード（3：4）<small>プロフィールの一覧の形と同じ比率</small></span><button type="button" class="val" data-copy="1080×1440px" aria-label="Instagram フィード（3：4） 1,080×1,440px をコピー"><b>1,080</b><i>×</i><b>1,440</b><span class="u">px</span></button></li><li class="sz" data-q="instagram 正方形 1,080×1,080 1080x1080 1：1。一覧では左右が少し切れる"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="2.0" width="44.0" height="44.0" rx="1.5"/></svg><span class="nm">Instagram 正方形<small>1：1。一覧では左右が少し切れる</small></span><button type="button" class="val" data-copy="1080×1080px" aria-label="Instagram 正方形 1,080×1,080px をコピー"><b>1,080</b><i>×</i><b>1,080</b><span class="u">px</span></button></li><li class="sz" data-q="instagram ストーリーズ・リール 1,080×1,920 1080x1920 9：16。上下に文字を置かない"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="11.6" y="2.0" width="24.8" height="44.0" rx="1.5"/></svg><span class="nm">Instagram ストーリーズ・リール<small>9：16。上下に文字を置かない</small></span><button type="button" class="val" data-copy="1080×1920px" aria-label="Instagram ストーリーズ・リール 1,080×1,920px をコピー"><b>1,080</b><i>×</i><b>1,920</b><span class="u">px</span></button></li><li class="sz" data-q="instagram アイコン 320×320 320x320 丸く切り抜かれる"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="2.0" width="44.0" height="44.0" rx="1.5"/></svg><span class="nm">Instagram アイコン<small>丸く切り抜かれる</small></span><button type="button" class="val" data-copy="320×320px" aria-label="Instagram アイコン 320×320px をコピー"><b>320</b><i>×</i><b>320</b><span class="u">px</span></button></li><li class="sz" data-q="x ヘッダー 1,500×500 1500x500 3：1。左下はアイコンで隠れる"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="16.7" width="44.0" height="14.7" rx="1.5"/></svg><span class="nm">X ヘッダー<small>3：1。左下はアイコンで隠れる</small></span><button type="button" class="val" data-copy="1500×500px" aria-label="X ヘッダー 1,500×500px をコピー"><b>1,500</b><i>×</i><b>500</b><span class="u">px</span></button></li><li class="sz" data-q="x 投稿画像 1,200×675 1200x675 16：9"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="11.6" width="44.0" height="24.8" rx="1.5"/></svg><span class="nm">X 投稿画像<small>16：9</small></span><button type="button" class="val" data-copy="1200×675px" aria-label="X 投稿画像 1,200×675px をコピー"><b>1,200</b><i>×</i><b>675</b><span class="u">px</span></button></li><li class="sz" data-q="youtube サムネイル 1,280×720 1280x720 16：9"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="11.6" width="44.0" height="24.8" rx="1.5"/></svg><span class="nm">YouTube サムネイル<small>16：9</small></span><button type="button" class="val" data-copy="1280×720px" aria-label="YouTube サムネイル 1,280×720px をコピー"><b>1,280</b><i>×</i><b>720</b><span class="u">px</span></button></li><li class="sz" data-q="youtube チャンネルバナー 2,560×1,440 2560x1440 大事なものは中央 1546×423 に"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="11.6" width="44.0" height="24.8" rx="1.5"/></svg><span class="nm">YouTube チャンネルバナー<small>大事なものは中央 1546×423 に</small></span><button type="button" class="val" data-copy="2560×1440px" aria-label="YouTube チャンネルバナー 2,560×1,440px をコピー"><b>2,560</b><i>×</i><b>1,440</b><span class="u">px</span></button></li><li class="sz" data-q="line リッチメニュー（大） 2,500×1,686 2500x1686 トーク画面の下のメニュー"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="9.2" width="44.0" height="29.7" rx="1.5"/></svg><span class="nm">LINE リッチメニュー（大）<small>トーク画面の下のメニュー</small></span><button type="button" class="val" data-copy="2500×1686px" aria-label="LINE リッチメニュー（大） 2,500×1,686px をコピー"><b>2,500</b><i>×</i><b>1,686</b><span class="u">px</span></button></li><li class="sz" data-q="line リッチメニュー（小） 2,500×843 2500x843 大の半分の高さ"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="16.6" width="44.0" height="14.8" rx="1.5"/></svg><span class="nm">LINE リッチメニュー（小）<small>大の半分の高さ</small></span><button type="button" class="val" data-copy="2500×843px" aria-label="LINE リッチメニュー（小） 2,500×843px をコピー"><b>2,500</b><i>×</i><b>843</b><span class="u">px</span></button></li><li class="sz" data-q="note 見出し画像 1,280×670 1280x670 記事の一番上の画像"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="12.5" width="44.0" height="23.0" rx="1.5"/></svg><span class="nm">note 見出し画像<small>記事の一番上の画像</small></span><button type="button" class="val" data-copy="1280×670px" aria-label="note 見出し画像 1,280×670px をコピー"><b>1,280</b><i>×</i><b>670</b><span class="u">px</span></button></li></ul><p class="now"><b>メモ</b>ストーリーズやリールは、上と下に名前や返信欄が重なります。文字やロゴは、上下の端から多めに離して置きます。</p></article></section>
+
+<section class="vol t-y" id="vol12" data-t="y"><div class="vol-h"><div class="badge">12</div><span class="tag"># SNS・広告</span><h2>Web広告バナー</h2></div><p class="short">Web広告には、昔から使われている定番の大きさがあります。どの媒体にもほぼ共通なので、覚えておくと見積もりや提案が早くなります。</p><article class="card sz-card"><ul class="szlist"><li class="sz" data-q="レクタングル 300×250 300x250 いちばん使われる定番"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="5.7" width="44.0" height="36.7" rx="1.5"/></svg><span class="nm">レクタングル<small>いちばん使われる定番</small></span><button type="button" class="val" data-copy="300×250px" aria-label="レクタングル 300×250px をコピー"><b>300</b><i>×</i><b>250</b><span class="u">px</span></button></li><li class="sz" data-q="レクタングル（大） 336×280 336x280 記事の中・記事の下"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="5.7" width="44.0" height="36.7" rx="1.5"/></svg><span class="nm">レクタングル（大）<small>記事の中・記事の下</small></span><button type="button" class="val" data-copy="336×280px" aria-label="レクタングル（大） 336×280px をコピー"><b>336</b><i>×</i><b>280</b><span class="u">px</span></button></li><li class="sz" data-q="ビッグバナー 728×90 728x90 pcのページ上部"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="21.3" width="44.0" height="5.4" rx="1.5"/></svg><span class="nm">ビッグバナー<small>PCのページ上部</small></span><button type="button" class="val" data-copy="728×90px" aria-label="ビッグバナー 728×90px をコピー"><b>728</b><i>×</i><b>90</b><span class="u">px</span></button></li><li class="sz" data-q="モバイルバナー 320×50 320x50 スマホの画面下など"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="20.6" width="44.0" height="6.9" rx="1.5"/></svg><span class="nm">モバイルバナー<small>スマホの画面下など</small></span><button type="button" class="val" data-copy="320×50px" aria-label="モバイルバナー 320×50px をコピー"><b>320</b><i>×</i><b>50</b><span class="u">px</span></button></li><li class="sz" data-q="モバイルバナー（大） 320×100 320x100 スマホの記事の中"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="17.1" width="44.0" height="13.8" rx="1.5"/></svg><span class="nm">モバイルバナー（大）<small>スマホの記事の中</small></span><button type="button" class="val" data-copy="320×100px" aria-label="モバイルバナー（大） 320×100px をコピー"><b>320</b><i>×</i><b>100</b><span class="u">px</span></button></li><li class="sz" data-q="ハーフページ 300×600 300x600 pcのサイドバー"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="13.0" y="2.0" width="22.0" height="44.0" rx="1.5"/></svg><span class="nm">ハーフページ<small>PCのサイドバー</small></span><button type="button" class="val" data-copy="300×600px" aria-label="ハーフページ 300×600px をコピー"><b>300</b><i>×</i><b>600</b><span class="u">px</span></button></li><li class="sz" data-q="ワイドスカイスクレイパー 160×600 160x600 pcのサイドバー"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="18.1" y="2.0" width="11.7" height="44.0" rx="1.5"/></svg><span class="nm">ワイドスカイスクレイパー<small>PCのサイドバー</small></span><button type="button" class="val" data-copy="160×600px" aria-label="ワイドスカイスクレイパー 160×600px をコピー"><b>160</b><i>×</i><b>600</b><span class="u">px</span></button></li><li class="sz" data-q="ビルボード 970×250 970x250 pcのページ上部・大きく見せる"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="18.3" width="44.0" height="11.3" rx="1.5"/></svg><span class="nm">ビルボード<small>PCのページ上部・大きく見せる</small></span><button type="button" class="val" data-copy="970×250px" aria-label="ビルボード 970×250px をコピー"><b>970</b><i>×</i><b>250</b><span class="u">px</span></button></li><li class="sz" data-q="レスポンシブ用（横長） 1,200×628 1200x628 1.91：1。自動で組み合わされる素材"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="12.5" width="44.0" height="23.0" rx="1.5"/></svg><span class="nm">レスポンシブ用（横長）<small>1.91：1。自動で組み合わされる素材</small></span><button type="button" class="val" data-copy="1200×628px" aria-label="レスポンシブ用（横長） 1,200×628px をコピー"><b>1,200</b><i>×</i><b>628</b><span class="u">px</span></button></li><li class="sz" data-q="レスポンシブ用（正方形） 1,200×1,200 1200x1200 1：1"><svg class="shp" viewBox="0 0 48 48" aria-hidden="true"><rect x="2.0" y="2.0" width="44.0" height="44.0" rx="1.5"/></svg><span class="nm">レスポンシブ用（正方形）<small>1：1</small></span><button type="button" class="val" data-copy="1200×1200px" aria-label="レスポンシブ用（正方形） 1,200×1,200px をコピー"><b>1,200</b><i>×</i><b>1,200</b><span class="u">px</span></button></li></ul><p class="now"><b>メモ</b>小さな枠ほど、実際の大きさで文字が読めるかを確認します。容量の上限（画像1枚150KBまで、など）も媒体ごとに決まっているので、入稿規定を確認します。</p></article></section>
+
+<section class="vol t-k" id="vol13" data-t="k"><div class="vol-h"><div class="badge">13</div><span class="tag"># 紙の規格</span><h2><span class="bx">mmと<wbr>pxの<wbr>換算</span></h2></div>
+<p class="short">印刷用の画像を何pxで用意すればいいかは、「mm ÷ 25.4 × 解像度」で計算できます。25.4は1インチのmmです。下の計算機に仕上がりの大きさを入れると、必要なpxがわかります。</p>
+<article class="card calc"><div class="calc-in">
+<label>幅<input type="number" id="cw" value="210" min="1" step="0.1" inputmode="decimal"><span>mm</span></label>
+<label>高さ<input type="number" id="ch" value="297" min="1" step="0.1" inputmode="decimal"><span>mm</span></label>
+<label>解像度<select id="cr"><option value="350" selected>350 ppi（印刷・写真）</option><option value="300">300 ppi（印刷）</option><option value="150">150 ppi（大判ポスター）</option><option value="72">72 ppi（画面の確認用）</option></select></label>
+<label class="chk"><input type="checkbox" id="cb" checked>裁ち落とし 3mm を足す</label>
+</div><p class="calc-out"><b id="co">—</b><span id="cs"></span></p>
+<div class="calc-pre">よく使う大きさ：<button type="button" data-w="210" data-h="297">A4</button><button type="button" data-w="148" data-h="210">A5</button><button type="button" data-w="257" data-h="364">B4</button><button type="button" data-w="91" data-h="55">名刺</button><button type="button" data-w="100" data-h="148">はがき</button><button type="button" data-w="515" data-h="728">B2</button></div>
+<p class="now"><b>メモ</b>大判のポスターは見る距離が遠いので、150〜200ppi で足りることが多いです。必要な解像度は、印刷会社の入稿ガイドに合わせます。</p></article></section>
+
+
+    <h2 class="sec-title" id="glossary">GLOSSARY</h2>
+    <p class="sec-sub">用語集</p>
+    <dl class="gloss"><dt>仕上がりサイズ</dt><dd>断裁した後の、最終的な大きさ。<a href="#vol01">01 A判・B判</a></dd><dt>原紙</dt><dd>印刷所で使う、断裁前の大きな紙。四六判・菊判など。<a href="#vol02">02 原紙</a></dd><dt>取り都合</dt><dd>1枚の原紙から仕上がりが何枚とれるか。<a href="#vol02">02 原紙</a></dd><dt>展開サイズ</dt><dd>折りパンフなどを広げたときの大きさ。<a href="#vol05">05 チラシ</a></dd><dt>定形郵便</dt><dd>大きさ・重さが決まった範囲に収まる郵便物。<a href="#vol04">04 はがき</a></dd><dt>CSSピクセル</dt><dd>Webで画面の幅を表す単位。端末の実際の画素数とは違う。<a href="#vol09">09 画面幅</a></dd><dt>2倍書き出し</dt><dd>高精細な画面でぼやけないように、表示の2倍の大きさで画像を作ること。<a href="#vol09">09 画面幅</a></dd><dt>OGP</dt><dd>URLをSNSでシェアしたときに出るタイトルや画像の設定。<a href="#vol10">10 Web画像</a></dd><dt>セーフゾーン</dt><dd>画面の表示や切り抜きで隠れないように、大事なものを置く範囲。<a href="#vol11">11 SNS</a></dd><dt>解像度（ppi）</dt><dd>1インチに並ぶ画素の数。印刷では300〜350が目安。<a href="#vol13">13 換算</a></dd></dl>
+
+    <nav class="pager" aria-label="ほかのノートへ"><a class="prev" href="preflight-checklist.html">← PREV</a><a class="next" href="paper-finish.html">NEXT →</a></nav>
+    <div class="back-wrap"><a class="back-btn js-back" href="../works.html?cat=note"><span class="en">BACK TO NOTE</span><span class="ja">NOTE 一覧へ戻る</span></a></div>
+
+    <p class="refs">参考：JIS P 0138（紙加工仕上寸法）、日本郵便「定形郵便物・定形外郵便物」、各SNS・広告媒体の公式ヘルプと各種ガイド（2026年11月時点）。書籍・封筒・のぼり旗などは一般的な大きさで、メーカーや出版社によって少し違うことがあります。SNSや広告の推奨サイズはよく変わるので、作る前に公式の最新の案内を確認してください。</p>
+    <p class="copyright">© 2026 Hidaka Shuri</p>
+  </div>
+</main>
+
+<a class="back-to-top" href="#top" aria-label="ページトップへ"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 12V4M4 8l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+<script>
+/* 戻るリンク：スマホ・タブレット（1024px以下）はSP版の一覧へ */
+(function(){
+  if(window.innerWidth<=1024){
+    document.querySelectorAll('.js-back').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace('works.html','sp/works.html'))});
+  }
+})();
+(function(){
+  var btns=document.querySelectorAll('.cat-btn');
+  var vols=document.querySelectorAll('section.vol');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.getAttribute('data-f');
+      btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      vols.forEach(function(v){v.hidden=!(f==='all'||v.getAttribute('data-t')===f)});
+    });
+  });
+})();
+(function(){var b=document.querySelector('.back-to-top');function f(){b.classList.toggle('is-visible',window.scrollY>300)}window.addEventListener('scroll',f,{passive:true});f()})();
+(function(){
+  var links={};document.querySelectorAll('.chap a').forEach(function(a){links[a.dataset.n]=a});
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var n=e.target.id.slice(3);Object.values(links).forEach(function(a){a.classList.toggle('on',a.dataset.n===n)});var a=links[n];if(a&&a.scrollIntoView&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollTo({left:a.offsetLeft-40,behavior:'smooth'})}}})},{rootMargin:'-140px 0px -60% 0px'});
+  document.querySelectorAll('section.vol').forEach(function(s){io.observe(s)});
+})();
+
+/* 図の中の文字が枠より広いときは自動で縮める（端末のフォント差対策） */
+(function(){
+  function fit(){
+    document.querySelectorAll('.pv svg').forEach(function(svg){
+      var S=svg.getBoundingClientRect(); if(!S.width) return;
+      var u=S.width/400, pad=7*u;
+      var shapes=[].slice.call(svg.querySelectorAll('rect,ellipse,circle')).map(function(r){return r.getBoundingClientRect()}).filter(function(b){return b.width>20*u});
+      svg.querySelectorAll('text').forEach(function(t){
+        if(t.dataset.fs){t.style.fontSize=t.dataset.fs}
+        var b=t.getBoundingClientRect(), cx=b.left+b.width/2, cy=b.top+b.height/2, box=null;
+        shapes.forEach(function(r){if(cx>=r.left&&cx<=r.right&&cy>=r.top&&cy<=r.bottom){if(!box||r.width*r.height<box.width*box.height)box=r}});
+        var max=box?box.width-2*pad:S.width-2*pad;
+        if(b.width>max){
+          var fs=parseFloat(getComputedStyle(t).fontSize);
+          if(t.dataset.fs===undefined)t.dataset.fs=t.style.fontSize||'';
+          t.style.fontSize=Math.max(fs*0.6,fs*max/b.width)+'px';
+        }
+      });
+    });
+  }
+  window.addEventListener('load',fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+</script>
+<script>
+/* コピー */
+document.querySelectorAll('.val').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.getAttribute('data-copy');
+  function ok(){b.classList.add('done');setTimeout(function(){b.classList.remove('done')},1200)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,ok)}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok()}
+})});
+/* 検索 */
+(function(){
+  var q=document.getElementById('q'),hit=document.getElementById('hit'),rows=document.querySelectorAll('.sz'),vols=document.querySelectorAll('section.vol'),cats=document.querySelectorAll('.cat-btn');
+  function norm(s){return s.toLowerCase().replace(/[\s,，]/g,'').replace(/[x✕]/g,'×')}
+  q.addEventListener('input',function(){
+    var v=norm(q.value);
+    cats.forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-f')==='all'?'true':'false')});
+    if(!v){rows.forEach(function(r){r.hidden=false});vols.forEach(function(s){s.hidden=false});hit.hidden=true;return}
+    var n=0;rows.forEach(function(r){var ok=norm(r.getAttribute('data-q')).indexOf(v)>-1;r.hidden=!ok;if(ok)n++});
+    vols.forEach(function(s){s.hidden=s.id==='vol13'?true:!s.querySelector('.sz:not([hidden])')});
+    hit.hidden=false;hit.textContent=n?n+'件見つかりました':'見つかりませんでした。別の言葉で試してください';
+  });
+})();
+/* 換算 */
+(function(){
+  var w=document.getElementById('cw'),h=document.getElementById('ch'),r=document.getElementById('cr'),b=document.getElementById('cb'),o=document.getElementById('co'),sub=document.getElementById('cs');
+  function calc(){
+    var bl=b.checked?6:0,W=parseFloat(w.value),H=parseFloat(h.value),ppi=parseFloat(r.value);
+    if(!(W>0&&H>0)){o.textContent='—';sub.textContent='';return}
+    var pw=Math.round((W+bl)/25.4*ppi),ph=Math.round((H+bl)/25.4*ppi);
+    o.textContent=pw.toLocaleString()+' × '+ph.toLocaleString()+' px';
+    sub.textContent=(b.checked?'裁ち落としを含む '+(W+bl)+' × '+(H+bl)+' mm を ':'')+ppi+' ppi で';
+  }
+  [w,h,r,b].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});
+  document.querySelectorAll('.calc-pre button').forEach(function(x){x.addEventListener('click',function(){w.value=x.getAttribute('data-w');h.value=x.getAttribute('data-h');calc()})});
+  calc();
+})();
+</script>
+</body>
+</html>

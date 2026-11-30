@@ -341,6 +341,20 @@ const WORKS_DATA = {
       "tag": "DTP / 入稿",
       "thumb": "./assets/works/note/08/hero.jpg?v=20261116-2",
       "link": "./note/preflight-checklist.html"
+    },
+    {
+      "id": "09",
+      "title": "サイズ早見表",
+      "tag": "DTP・Web / サイズ",
+      "thumb": "./assets/works/note/09/hero.jpg?v=20261130",
+      "link": "./note/size-guide.html"
+    },
+    {
+      "id": "10",
+      "title": "紙と加工の早見表",
+      "tag": "DTP / 紙・加工",
+      "thumb": "./assets/works/note/10/hero.jpg?v=20261130",
+      "link": "./note/paper-finish.html"
     }
   ],
 };
@@ -356,7 +370,7 @@ document.addEventListener("DOMContentLoaded", () => {
     web: ["01", "07", "06", "02", "05", "03"],
     dtp: ["03", "04", "02", "05"],
     graphic: ["04", "01"],
-    note: ["01", "05", "06", "08", "07", "04", "02", "03"]
+    note: ["01", "05", "06", "08", "09", "10", "07", "04", "02", "03"]
   };
 
   if (!worksList) {
