@@ -345,6 +345,7 @@ const WORKS_DATA = {
     {
       "id": "09",
       "title": "サイズ早見表",
+      "isNew": true,
       "tag": "DTP・Web / サイズ",
       "thumb": "./assets/works/note/09/hero.jpg?v=20261130",
       "link": "./note/size-guide.html"
@@ -352,6 +353,7 @@ const WORKS_DATA = {
     {
       "id": "10",
       "title": "紙と加工の早見表",
+      "isNew": true,
       "tag": "DTP / 紙・加工",
       "thumb": "./assets/works/note/10/hero.jpg?v=20261130",
       "link": "./note/paper-finish.html"
@@ -421,6 +423,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="work-item" data-id="${work.id}" data-category="${category}">
           <div class="work-thumb-wrap">
             ${work.pickupLabel ? `<span class="work-pickup-badge">${work.pickupLabel}</span>` : ""}
+            ${work.isNew ? `<span class="work-new-badge">NEW</span>` : ""}
             <img src="${work.thumb}" alt="${work.title}" class="work-thumb" loading="lazy" decoding="async">
           </div>
           <p class="work-title">${num}${work.title}</p>

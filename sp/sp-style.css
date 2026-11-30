@@ -5020,3 +5020,20 @@ a {
   letter-spacing: 0.1em;
   margin-right: 10px;
 }
+
+/* SP WORKS：新しく追加した作品のラベル（"isNew": true の項目） */
+.sp-work-new-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  font-family: var(--font-en);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  background: #D6246E;
+  border-radius: 999px;
+  padding: 5px 10px 4px;
+  line-height: 1;
+}

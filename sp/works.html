@@ -31,7 +31,7 @@
   <link rel="canonical" href="../works.html">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="./sp-style.css?v=20261116-2">
+  <link rel="stylesheet" href="./sp-style.css?v=20261201">
 
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
@@ -530,6 +530,7 @@ const WORKS_DATA = {
     {
       "id": "09",
       "title": "サイズ早見表",
+      "isNew": true,
       "tag": "DTP・Web / サイズ",
       "thumb": "../assets/works/note/09/hero.jpg?v=20261130",
       "link": "../note/size-guide.html"
@@ -537,6 +538,7 @@ const WORKS_DATA = {
     {
       "id": "10",
       "title": "紙と加工の早見表",
+      "isNew": true,
       "tag": "DTP / 紙・加工",
       "thumb": "../assets/works/note/10/hero.jpg?v=20261130",
       "link": "../note/paper-finish.html"
@@ -633,6 +635,7 @@ function renderWorks(category) {
     workItem.innerHTML = `
       <div class="sp-work-thumb-wrap">
         ${work.pickupLabel ? `<span class="sp-work-pickup-badge">${work.pickupLabel}</span>` : ''}
+        ${work.isNew ? `<span class="sp-work-new-badge">NEW</span>` : ''}
         <img src="${work.thumb}" alt="${work.title}" class="sp-work-thumb" loading="lazy">
       </div>
       <p class="sp-work-title">${num}${work.title}</p>
